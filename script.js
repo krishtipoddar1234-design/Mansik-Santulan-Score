@@ -183,16 +183,20 @@
     const clamped = Math.max(0, Math.min(10, score));
     const { label, context } = bandFor(clamped);
 
-    scoreNumberEl.textContent = score.toFixed(2);
+    scoreNumberEl.textContent = clamped.toFixed(2);
     scoreBandEl.textContent = label;
     scoreContextEl.textContent = context;
 
     // reset then animate the arc fill on next frame
+    const arcLength = gaugeFill.getTotalLength();
+
+    gaugeFill.style.strokeDasharray = String(arcLength);
     gaugeFill.style.transition = "none";
-    gaugeFill.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
+    gaugeFill.style.strokeDashoffset = String(arcLength);
+
     requestAnimationFrame(() => {
       gaugeFill.style.transition = "";
-      const offset = GAUGE_ARC_LENGTH * (1 - clamped / 10);
+      const offset = arcLength * (1 - clamped / 10);
       gaugeFill.style.strokeDashoffset = String(offset);
     });
 
@@ -292,11 +296,23 @@
     el.addEventListener("change", () => clearFieldError(el));
   });
 
-  resetBtn.addEventListener("click", () => {
-    showState("idle");
+  // Reset the form completely for a new reading
+resetBtn.addEventListener("click", () => {
+  form.reset();
+  clearAllErrors();
+
+  // Reset the custom stress-level control
+  stressHiddenInput.value = "";
+  segGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.classList.remove("active");
   });
 
-  errorRetryBtn.addEventListener("click", () => {
-    showState("idle");
+  showState("idle");
   });
+
+// Return to the form after an error.
+// Keep entered values so the user can correct them.
+errorRetryBtn.addEventListener("click", () => {
+  showState("idle");
+});
 })();

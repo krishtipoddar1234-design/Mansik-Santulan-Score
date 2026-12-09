@@ -286,6 +286,14 @@ input:invalid:not(:placeholder-shown):not(:focus) {
 }
 .seg-btn[data-value="Very High"].active { background: var(--coral); border-color: var(--coral); }
 .seg-btn[data-value="High"].active { background: #C97C3B; border-color: #C97C3B; }
+/* Keyboard focus styling */
+.seg-btn:focus-visible,
+.submit-btn:focus-visible,
+.reset-btn:focus-visible,
+#state-error button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
 
 /* footer / submit */
 .form-footer {
@@ -377,6 +385,7 @@ input:invalid:not(:placeholder-shown):not(:focus) {
   stroke-dasharray: 314;
   stroke-dashoffset: 314;
   transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: stroke-dashoffset;
 }
 .gauge-needle-hub { fill: #fff; opacity: 0.9; }
 .gauge-ticks line { stroke: rgba(255,255,255,0.3); stroke-width: 1.5; }
@@ -535,6 +544,14 @@ input:invalid:not(:placeholder-shown):not(:focus) {
   .form-footer { flex-direction: column; align-items: stretch; gap: 14px; }
   .submit-btn { justify-content: center; }
   .api-note { text-align: center; }
+
+  .result-inner {
+    padding: 32px 20px;
+  }
+
+  .gauge {
+    max-width: 230px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
