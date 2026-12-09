@@ -1,236 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mental Health Signal — Student Wellness Analytics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0ff" />
+  <title>Mental Health Signal — Student Wellness Analytics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
 
-<div class="noise-overlay" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <span class="brand-icon">✿</span>
+        <span>Mindful<span class="brand-light">Space</span></span>
+      </a>
+      <span class="nav-tag">STUDENT WELLNESS ANALYTICS</span>
+    </nav>
 
-<header class="site-header">
-  <div class="header-inner">
-    <span class="eyebrow">Student Wellness Analytics</span>
-    <h1 class="title">Mental Health <em>Signal</em></h1>
-    <p class="subtitle">A quick read on how habits, screen time, and stress are trending — modeled from your daily rhythm, not a diagnosis.</p>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR WELLNESS, YOUR WAY</span>
+
+        <h1>Understand your rhythm.<br>
+          <em>Care for your mind.</em>
+        </h1>
+
+        <p class="hero-description">
+          A gentle look at how your everyday habits, screen time,
+          sleep and stress come together.
+        </p>
+
+        <a href="#wellness-form" class="hero-button">
+          Explore my wellness <span>↓</span>
+        </a>
+
+        <div class="hero-note">
+          <span>✦</span> A personal wellness estimate, not a diagnosis.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+            alt="Students studying together in a bright, welcoming space"
+            class="hero-image"
+          />
+        </div>
+
+        <div class="floating-card floating-card-top">
+          <span class="floating-icon">☁</span>
+          <span>Take a little<br>breathing space</span>
+        </div>
+
+        <div class="floating-card floating-card-bottom">
+          <span class="floating-icon">✿</span>
+          <span>Small habits<br>matter</span>
+        </div>
+
+        <div class="hero-sparkle sparkle-one">✦</div>
+        <div class="hero-sparkle sparkle-two">✧</div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="intro-section">
+      <div>
+        <span class="section-kicker">A MOMENT FOR YOURSELF</span>
+        <h2>Let's check in with <em>you.</em></h2>
+        <p>Share a little about your daily routine to generate your wellness signal.</p>
+      </div>
+      <div class="intro-decoration">☾</div>
+    </section>
+
+    <section class="main-layout" id="wellness-form">
+
+      <!-- FORM PANEL -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">YOUR DAILY RHYTHM</span>
+            <h2 id="form-heading">A little about you</h2>
+          </div>
+          <span class="heading-flower">✿</span>
+        </div>
+
+        <form id="predict-form" novalidate>
+
+          <fieldset class="group">
+            <legend><span class="legend-index">01</span> Profile</legend>
+
+            <div class="grid grid-3">
+              <div class="field">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="10" max="100" step="1" required placeholder="e.g. 21" />
+                <span class="hint">10–100</span>
+                <span class="error-msg" data-for="age"></span>
+              </div>
+
+              <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                  <option value="" disabled selected hidden>Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <span class="error-msg" data-for="gender"></span>
+              </div>
+
+              <div class="field">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" list="country-list" required placeholder="e.g. India" autocomplete="off" />
+                <datalist id="country-list">
+                  <option value="India"></option>
+                  <option value="USA"></option>
+                  <option value="Canada"></option>
+                  <option value="Australia"></option>
+                  <option value="UK"></option>
+                  <option value="Germany"></option>
+                  <option value="Mexico"></option>
+                  <option value="Turkey"></option>
+                  <option value="France"></option>
+                </datalist>
+                <span class="hint">Not listed? Type it anyway.</span>
+                <span class="error-msg" data-for="country"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="legend-index">02</span> Academic &amp; Digital Habits</legend>
+
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="academic_level">Academic level</label>
+                <select id="academic_level" name="academic_level" required>
+                  <option value="" disabled selected hidden>Select</option>
+                  <option value="High School">High School</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Graduate">Graduate</option>
+                </select>
+                <span class="error-msg" data-for="academic_level"></span>
+              </div>
+
+              <div class="field">
+                <label for="most_used_platform">Most-used platform</label>
+                <select id="most_used_platform" name="most_used_platform" required>
+                  <option value="" disabled selected hidden>Select</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Snapchat">Snapchat</option>
+                  <option value="Twitter">Twitter</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="LINE">LINE</option>
+                  <option value="KakaoTalk">KakaoTalk</option>
+                  <option value="VKontakte">VKontakte</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="WeChat">WeChat</option>
+                </select>
+                <span class="error-msg" data-for="most_used_platform"></span>
+              </div>
+
+              <div class="field">
+                <label for="purpose_of_use">Primary purpose</label>
+                <select id="purpose_of_use" name="purpose_of_use" required>
+                  <option value="" disabled selected hidden>Select</option>
+                  <option value="Networking">Networking</option>
+                  <option value="Education">Education</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="News">News</option>
+                </select>
+                <span class="error-msg" data-for="purpose_of_use"></span>
+              </div>
+
+              <div class="field">
+                <label for="avg_daily_usage_hours">Avg. daily screen time</label>
+                <div class="unit-input">
+                  <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                  <span class="unit">hrs</span>
+                </div>
+                <span class="error-msg" data-for="avg_daily_usage_hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="daily_unlocks">Daily phone unlocks</label>
+                <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="e.g. 60" />
+                <span class="error-msg" data-for="daily_unlocks"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="legend-index">03</span> Lifestyle &amp; Stress</legend>
+
+            <div class="grid grid-3">
+              <div class="field">
+                <label for="study_hours">Study hours / day</label>
+                <div class="unit-input">
+                  <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                  <span class="unit">hrs</span>
+                </div>
+                <span class="error-msg" data-for="study_hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="physical_activity_hours">Physical activity / day</label>
+                <div class="unit-input">
+                  <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                  <span class="unit">hrs</span>
+                </div>
+                <span class="error-msg" data-for="physical_activity_hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="sleep_hours_per_night">Sleep / night</label>
+                <div class="unit-input">
+                  <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required placeholder="0.0" />
+                  <span class="unit">hrs</span>
+                </div>
+                <span class="error-msg" data-for="sleep_hours_per_night"></span>
+              </div>
+
+              <div class="field field-span">
+                <label for="stress_level">Perceived stress level</label>
+                <div class="segmented" id="stress_level_group" data-name="stress_level">
+                  <button type="button" class="seg-btn" data-value="Low">Low</button>
+                  <button type="button" class="seg-btn" data-value="Medium">Medium</button>
+                  <button type="button" class="seg-btn" data-value="High">High</button>
+                  <button type="button" class="seg-btn" data-value="Very High">Very High</button>
+                </div>
+                <input type="hidden" id="stress_level" name="stress_level" required />
+                <span class="error-msg" data-for="stress_level"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span class="btn-label">Read my signal <span>→</span></span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="privacy-note">✦ Your answers are used to generate an informational estimate.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- RESULT PANEL -->
+      <aside class="panel result-panel" aria-live="polite">
+        <div class="result-inner" id="result-inner">
+
+          <div class="result-heading">
+            <span class="section-kicker">YOUR WELLNESS CHECK-IN</span>
+            <h2>Your signal</h2>
+            <p>A snapshot of your reported daily rhythm.</p>
+          </div>
+
+          <div class="state state-idle" id="state-idle">
+            <div class="result-illustration">
+              <img
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80"
+                alt="Soft morning sunlight across a peaceful landscape"
+              />
+              <span class="illustration-sparkle">✧</span>
+            </div>
+
+            <svg class="gauge gauge-idle" viewBox="0 0 240 160" aria-hidden="true">
+              <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+              <g class="gauge-ticks"></g>
+            </svg>
+
+            <p class="idle-label">Your score will appear here</p>
+            <p class="idle-copy">Complete the check-in to generate your predicted score from 0–10.</p>
+          </div>
+
+          <div class="state state-loading" id="state-loading" hidden>
+            <div class="pulse-ring"></div>
+            <p class="loading-label">Reading your signal…</p>
+            <p class="loading-copy">Your responses are being processed.</p>
+          </div>
+
+          <div class="state state-result" id="state-result" hidden>
+            <div class="result-illustration result-illustration-small">
+              <img
+                src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=700&q=80"
+                alt="Sunlight shining through a peaceful green landscape"
+              />
+            </div>
+
+            <svg class="gauge gauge-result" viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a78bca"/>
+                  <stop offset="50%" stop-color="#9475c5"/>
+                  <stop offset="100%" stop-color="#6b9d89"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+              <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
+              <g class="gauge-ticks"></g>
+              <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
+            </svg>
+
+            <div class="score-readout">
+              <span class="score-number" id="score-number">0.0</span>
+              <span class="score-max">/10</span>
+            </div>
+            <p class="score-band" id="score-band">—</p>
+            <p class="score-context" id="score-context"></p>
+            <p class="result-disclaimer">This is an informational model estimate, not a clinical assessment.</p>
+            <button type="button" class="reset-btn" id="reset-btn">Run another check-in ↗</button>
+          </div>
+
+          <div class="state state-error" id="state-error" hidden>
+            <div class="error-icon" aria-hidden="true">!</div>
+            <p class="error-copy" id="error-copy"></p>
+            <button type="button" class="reset-btn" id="error-retry-btn">Try again</button>
+          </div>
+        </div>
+
+        <div class="result-bottom-note">
+          <span>✿</span>
+          <p>Every day is different. Be gentle with yourself.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- WELLNESS VISUAL SECTION -->
+
+<!-- PERSONALIZED WELLNESS INSIGHTS -->
+<section class="personalized-section" id="personalized-insights" hidden>
+
+  <div class="personalized-heading">
+    <span class="section-kicker">A CLOSER LOOK AT YOUR ROUTINE</span>
+
+    <h2>
+      Your personal <em>insights.</em>
+    </h2>
+
+    <p>
+      Some observations based on the information you entered.
+    </p>
   </div>
-</header>
 
-<main class="layout">
+  <div class="personalized-grid" id="personalized-grid">
 
-  <!-- FORM PANEL -->
-  <section class="panel form-panel" aria-labelledby="form-heading">
-    <form id="predict-form" novalidate>
+    <!-- Sleep Insight -->
+    <article class="personalized-card">
+      <span class="insight-icon">☾</span>
+      <h3>Sleep Routine</h3>
+      <p id="insight-sleep"></p>
+    </article>
 
-      <fieldset class="group">
-        <legend><span class="legend-index">01</span> Profile</legend>
-        <div class="grid grid-3">
-          <div class="field">
-            <label for="age">Age</label>
-            <input type="number" id="age" name="age" min="10" max="100" step="1" required placeholder="e.g. 21" />
-            <span class="hint">10–100</span>
-            <span class="error-msg" data-for="age"></span>
-          </div>
-          <div class="field">
-            <label for="gender">Gender</label>
-            <select id="gender" name="gender" required>
-              <option value="" disabled selected hidden>Select</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-            <span class="error-msg" data-for="gender"></span>
-          </div>
-          <div class="field">
-            <label for="country">Country</label>
-            <input type="text" id="country" name="country" list="country-list" required placeholder="e.g. India" autocomplete="off" />
-            <datalist id="country-list">
-              <option value="India"></option>
-              <option value="USA"></option>
-              <option value="Canada"></option>
-              <option value="Australia"></option>
-              <option value="UK"></option>
-              <option value="Germany"></option>
-              <option value="Mexico"></option>
-              <option value="Turkey"></option>
-              <option value="France"></option>
-            </datalist>
-            <span class="hint">Not listed? Type it anyway.</span>
-            <span class="error-msg" data-for="country"></span>
-          </div>
-        </div>
-      </fieldset>
+    <!-- Screen Time Insight -->
+    <article class="personalized-card">
+      <span class="insight-icon">◷</span>
+      <h3>Screen Time</h3>
+      <p id="insight-screen"></p>
+    </article>
 
-      <fieldset class="group">
-        <legend><span class="legend-index">02</span> Academic &amp; Digital Habits</legend>
-        <div class="grid grid-2">
-          <div class="field">
-            <label for="academic_level">Academic level</label>
-            <select id="academic_level" name="academic_level" required>
-              <option value="" disabled selected hidden>Select</option>
-              <option value="High School">High School</option>
-              <option value="Undergraduate">Undergraduate</option>
-              <option value="Graduate">Graduate</option>
-            </select>
-            <span class="error-msg" data-for="academic_level"></span>
-          </div>
-          <div class="field">
-            <label for="most_used_platform">Most-used platform</label>
-            <select id="most_used_platform" name="most_used_platform" required>
-              <option value="" disabled selected hidden>Select</option>
-              <option value="Facebook">Facebook</option>
-              <option value="Instagram">Instagram</option>
-              <option value="Snapchat">Snapchat</option>
-              <option value="Twitter">Twitter</option>
-              <option value="YouTube">YouTube</option>
-              <option value="TikTok">TikTok</option>
-              <option value="LinkedIn">LinkedIn</option>
-              <option value="LINE">LINE</option>
-              <option value="KakaoTalk">KakaoTalk</option>
-              <option value="VKontakte">VKontakte</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="WeChat">WeChat</option>
-            </select>
-            <span class="error-msg" data-for="most_used_platform"></span>
-          </div>
-          <div class="field">
-            <label for="purpose_of_use">Primary purpose</label>
-            <select id="purpose_of_use" name="purpose_of_use" required>
-              <option value="" disabled selected hidden>Select</option>
-              <option value="Networking">Networking</option>
-              <option value="Education">Education</option>
-              <option value="Entertainment">Entertainment</option>
-              <option value="News">News</option>
-            </select>
-            <span class="error-msg" data-for="purpose_of_use"></span>
-          </div>
-          <div class="field">
-            <label for="avg_daily_usage_hours">Avg. daily screen time</label>
-            <div class="unit-input">
-              <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
-              <span class="unit">hrs</span>
-            </div>
-            <span class="error-msg" data-for="avg_daily_usage_hours"></span>
-          </div>
-          <div class="field">
-            <label for="daily_unlocks">Daily phone unlocks</label>
-            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="e.g. 60" />
-            <span class="error-msg" data-for="daily_unlocks"></span>
-          </div>
-        </div>
-      </fieldset>
+    <!-- Daily Activity Insight -->
+    <article class="personalized-card">
+      <span class="insight-icon">✿</span>
+      <h3>Daily Balance</h3>
+      <p id="insight-activity"></p>
+    </article>
 
-      <fieldset class="group">
-        <legend><span class="legend-index">03</span> Lifestyle &amp; Stress</legend>
-        <div class="grid grid-3">
-          <div class="field">
-            <label for="study_hours">Study hours / day</label>
-            <div class="unit-input">
-              <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
-              <span class="unit">hrs</span>
-            </div>
-            <span class="error-msg" data-for="study_hours"></span>
-          </div>
-          <div class="field">
-            <label for="physical_activity_hours">Physical activity / day</label>
-            <div class="unit-input">
-              <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
-              <span class="unit">hrs</span>
-            </div>
-            <span class="error-msg" data-for="physical_activity_hours"></span>
-          </div>
-          <div class="field">
-            <label for="sleep_hours_per_night">Sleep / night</label>
-            <div class="unit-input">
-              <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required placeholder="0.0" />
-              <span class="unit">hrs</span>
-            </div>
-            <span class="error-msg" data-for="sleep_hours_per_night"></span>
-          </div>
-          <div class="field field-span">
-            <label for="stress_level">Perceived stress level</label>
-            <div class="segmented" id="stress_level_group" data-name="stress_level">
-              <button type="button" class="seg-btn" data-value="Low">Low</button>
-              <button type="button" class="seg-btn" data-value="Medium">Medium</button>
-              <button type="button" class="seg-btn" data-value="High">High</button>
-              <button type="button" class="seg-btn" data-value="Very High">Very High</button>
-            </div>
-            <input type="hidden" id="stress_level" name="stress_level" required />
-            <span class="error-msg" data-for="stress_level"></span>
-          </div>
-        </div>
-      </fieldset>
+    <!-- Personalized Suggestion -->
+    <article class="personalized-card">
+      <span class="insight-icon">♡</span>
+      <h3>Your Next Small Step</h3>
+      <p id="insight-suggestion"></p>
+    </article>
 
-      <div class="form-footer">
-        <button type="submit" class="submit-btn" id="submit-btn">
-          <span class="btn-label">Read my signal</span>
-          <span class="btn-spinner" aria-hidden="true"></span>
-        </button>
-      </div>
-    </form>
-  </section>
+  </div>
+</section>
+<!-- END PERSONALIZED WELLNESS INSIGHTS -->
 
-  <!-- RESULT PANEL -->
-  <aside class="panel result-panel" aria-live="polite">
-    <div class="result-inner" id="result-inner">
+<!-- WEEKLY WELLNESS DASHBOARD -->
+<section class="dashboard-section" id="wellness-dashboard">
 
-      <div class="state state-idle" id="state-idle">
-        <svg class="gauge gauge-idle" viewBox="0 0 240 160" aria-hidden="true">
-          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <g class="gauge-ticks"></g>
-        </svg>
-        <p class="idle-label">Your score will appear here</p>
-        <p class="idle-copy">Fill in the form and submit to generate a predicted mental health score from 0–10.</p>
-      </div>
-
-      <div class="state state-loading" id="state-loading" hidden>
-        <div class="pulse-ring"></div>
-        <p class="loading-label">Reading the signal…</p>
-        <p class="loading-copy">Running your habits through the model.</p>
-      </div>
-
-      <div class="state state-result" id="state-result" hidden>
-        <svg class="gauge gauge-result" viewBox="0 0 240 160" aria-hidden="true">
-          <defs>
-            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D9534F"/>
-              <stop offset="45%" stop-color="#E3B341"/>
-              <stop offset="100%" stop-color="#4C9A78"/>
-            </linearGradient>
-          </defs>
-          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <g class="gauge-ticks"></g>
-          <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
-        </svg>
-        <div class="score-readout">
-          <span class="score-number" id="score-number">0.0</span>
-          <span class="score-max">/10</span>
-        </div>
-        <p class="score-band" id="score-band">—</p>
-        <p class="score-context" id="score-context"></p>
-        <button type="button" class="reset-btn" id="reset-btn">Run another read</button>
-      </div>
-
-      <div class="state state-error" id="state-error" hidden>
-        <div class="error-icon" aria-hidden="true">!</div>
-        <p class="error-copy" id="error-copy"></p>
-        <button type="button" class="reset-btn" id="error-retry-btn">Try again</button>
-      </div>
-
+  <div class="dashboard-heading">
+    <div>
+      <span class="section-kicker">YOUR PERSONAL SPACE</span>
+      <h2>A little progress, <em>every day.</em></h2>
+      <p>Keep track of small habits and notice your everyday patterns.</p>
     </div>
-  </aside>
+    <span class="dashboard-flower">✿</span>
+  </div>
 
-</main>
+  <div class="dashboard-grid">
 
-<footer class="site-footer">
-  <p>Built for informational purposes only — this is not a clinical assessment. If you're struggling, please talk to someone you trust.</p>
-</footer>
+    <!-- WEEKLY RHYTHM -->
+    <article class="dashboard-card weekly-card">
+      <div class="card-topline">
+        <div>
+          <span class="card-kicker">YOUR WEEK</span>
+          <h3>Weekly rhythm</h3>
+        </div>
+        <span class="card-icon">◷</span>
+      </div>
 
-<script src="script.js"></script>
+      <p class="card-description">
+        A visual space to explore your daily routine.
+      </p>
+
+      <div class="weekly-chart" id="weekly-chart">
+        <div class="chart-column">
+          <div class="chart-bar bar-one"></div>
+          <span>Mon</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-two"></div>
+          <span>Tue</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-three"></div>
+          <span>Wed</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-four"></div>
+          <span>Thu</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-five"></div>
+          <span>Fri</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-six"></div>
+          <span>Sat</span>
+        </div>
+        <div class="chart-column">
+          <div class="chart-bar bar-seven"></div>
+          <span>Sun</span>
+        </div>
+      </div>
+
+      <p class="chart-note">
+        Your personal chart will develop as you record check-ins.
+      </p>
+    </article>
+
+    <!-- DAILY CHECK-IN -->
+    <article class="dashboard-card checkin-card">
+      <div class="card-topline">
+        <div>
+          <span class="card-kicker">SMALL STEPS</span>
+          <h3>Today's check-in</h3>
+        </div>
+        <span class="card-icon">♡</span>
+      </div>
+
+      <p class="card-description">
+        Mark the habits you've made time for today.
+      </p>
+
+      <div class="habit-list">
+        <label class="habit-item">
+          <input type="checkbox" class="habit-check">
+          <span class="custom-check"></span>
+          <span>Made time for a break</span>
+        </label>
+
+        <label class="habit-item">
+          <input type="checkbox" class="habit-check">
+          <span class="custom-check"></span>
+          <span>Spent time away from screens</span>
+        </label>
+
+        <label class="habit-item">
+          <input type="checkbox" class="habit-check">
+          <span class="custom-check"></span>
+          <span>Did something enjoyable</span>
+        </label>
+
+        <label class="habit-item">
+          <input type="checkbox" class="habit-check">
+          <span class="custom-check"></span>
+          <span>Made time to rest</span>
+        </label>
+      </div>
+
+      <div class="checkin-progress">
+        <div class="progress-label">
+          <span>Today's progress</span>
+          <strong id="habit-progress-text">0 / 4</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="habit-progress-fill"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAILY WELLNESS SUGGESTION -->
+    <article class="dashboard-card insight-card">
+      <div class="insight-decoration">✧</div>
+      <span class="card-kicker">A GENTLE REMINDER</span>
+      <h3>A moment just for you.</h3>
+      <p id="daily-insight">
+        You don't have to make every day perfect. Small, manageable habits
+        can make your routine feel more balanced.
+      </p>
+      <span class="insight-footer">A little reminder from MindfulSpace ✿</span>
+    </article>
+
+    <!-- CHECK-IN SUMMARY -->
+    <article class="dashboard-card summary-card">
+      <div class="card-topline">
+        <div>
+          <span class="card-kicker">YOUR ACTIVITY</span>
+          <h3>Check-in summary</h3>
+        </div>
+        <span class="card-icon">✦</span>
+      </div>
+
+      <div class="summary-number" id="completed-habits">0</div>
+      <p class="summary-caption">Habits checked today</p>
+      <div class="summary-divider"></div>
+      <p class="summary-message" id="summary-message">
+        Your progress starts with one small step.
+      </p>
+    </article>
+
+  </div>
+</section>
+<!-- END WEEKLY WELLNESS DASHBOARD -->
+
+    <section class="wellness-section">
+      <div class="wellness-copy">
+        <span class="section-kicker">LITTLE REMINDERS</span>
+        <h2>Make room for<br><em>the little things.</em></h2>
+        <p>Your wellbeing is shaped by many parts of everyday life. Rest, connection, learning and taking breaks all deserve space.</p>
+      </div>
+
+      <div class="wellness-cards">
+        <article class="wellness-card">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" alt="A peaceful quiet moment outdoors">
+          <div><span>01</span><h3>Pause & breathe</h3><p>Give yourself a moment between tasks.</p></div>
+        </article>
+
+        <article class="wellness-card">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="A student enjoying a calm moment">
+          <div><span>02</span><h3>Stay connected</h3><p>Make time for people who support you.</p></div>
+        </article>
+
+        <article class="wellness-card">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80" alt="A calm green nature path">
+          <div><span>03</span><h3>Find your balance</h3><p>Small breaks can be part of a good routine.</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">✿ MindfulSpace</div>
+    <p>Built for informational purposes only — this is not a clinical assessment or diagnosis.</p>
+    <p>If you're struggling, consider talking to someone you trust or a qualified professional.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
